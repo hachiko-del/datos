@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portafolio Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="stars-canvas"></canvas>
+    <!-- Navbar -->
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo" class="logo"
+                onerror="this.src='https://cdn-icons-png.flaticon.com/512/1005/1005141.png'">
+            <span class="brand-text">Portafolio</span>
+        </div>
+        <nav>
+            <a href="perfil.html" class="nav-link">Mi Perfil</a>
+            <a href="#proyectos" class="nav-link">Proyectos</a>
+            <button id="loginBtn" class="btn-login">🔑 Login Admin</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section id="perfil" class="hero section">
+            <div class="glass-card">
+                <h1>Hola, soy <span class="highlight">CARLOS HUAMANI QUIÑONES</span></h1>
+                <p>Apasionado por crear experiencias digitales modernas y atractivas.</p>
+                <div class="skills-badges">
+                    <span class="badge">🔥 HTML5</span>
+                    <span class="badge">🎨 CSS3 / Glassmorphism</span>
+                    <span class="badge">💻 JavaScript JS</span>
+                    <span class="badge">📦 Git & GitHub</span>
+                </div>
+                <button onclick="document.getElementById('proyectos').scrollIntoView({behavior: 'smooth'})"
+                    class="btn-primary">Ver mis proyectos</button>
+            </div>
+        </section>
+
+        <section id="proyectos" class="section">
+            <h2 class="section-title">Mis Actividades</h2>
+            
+            <!-- Selector de Unidades Premium -->
+            <div class="unit-selector" style="display: flex; gap: 15px; margin-bottom: 40px; justify-content: center; position: relative; z-index: 10;">
+                <button class="unit-tab active" onclick="filtrarUnidad(1)" id="tab-uni-1" style="background: rgba(0, 245, 255, 0.1); color: var(--primary); border: 2px solid var(--primary); padding: 12px 24px; border-radius: 30px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95em; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);">
+                    🪐 UNIDAD I (Semana 1 - 4)
+                </button>
+                <button class="unit-tab" onclick="filtrarUnidad(2)" id="tab-uni-2" style="background: rgba(255, 255, 255, 0.03); color: rgba(255,255,255,0.6); border: 2px solid rgba(255,255,255,0.1); padding: 12px 24px; border-radius: 30px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95em; cursor: pointer; transition: all 0.3s;">
+                    ⚡ UNIDAD II (Semana 5 - 8)
+                </button>
+            </div>
+
+            <!-- Contenedor Unidad 1 -->
+            <div class="projects-grid" id="grid-unidad-1">
+                <div class="glass-card project-card" onclick="abrirTareas('Semana 1')">
+                    <div class="project-icon">🥇</div>
+                    <h3>Semana 1</h3>
+                    <p>Introducción y configuración inicial.</p>
+                </div>
+                <div class="glass-card project-card" onclick="abrirTareas('Semana 2')">
+                    <div class="project-icon">🥈</div>
+                    <h3>Semana 2</h3>
+                    <p>Bases del proyecto y estructura.</p>
+                </div>
+                <div class="glass-card project-card" onclick="abrirTareas('Semana 3')">
+                    <div class="project-icon">🥉</div>
+                    <h3>Semana 3</h3>
+                    <p>Desarrollo de las funciones principales.</p>
+                </div>
+                <div class="glass-card project-card" onclick="abrirTareas('Semana 4')">
+                    <div class="project-icon">📖</div>
+                    <h3>Semana 4</h3>
+                    <p>Integración de estilos y vista previa.</p>
+                </div>
+
+                <!-- Tarjeta Decorativa 1 con Movimiento -->
+                <div class="glass-card project-card decorative-card" style="cursor: default; opacity: 1; transform: none; filter: none;">
+                    <div class="motion-widget-container" style="height: 120px; display: flex; justify-content: center; align-items: center; position: relative;">
+                        <div class="orbit-ring ring-1"></div>
+                        <div class="orbit-ring ring-2"></div>
+                        <div class="orbit-ring ring-3"></div>
+                        <div class="core-globe"></div>
+                    </div>
+                    <h3 style="margin-top: 15px; text-align: center; color: var(--primary); font-family: 'Oxanium', cursive; font-size: 1rem;">Holograma Cuántico</h3>
+                    <p style="text-align: center; font-size: 0.85em; opacity: 0.7;">Red galáctica activa y estable.</p>
+                </div>
+
+                <!-- Tarjeta Decorativa 2 con Movimiento -->
+                <div class="glass-card project-card decorative-card" style="cursor: default; opacity: 1; transform: none; filter: none;">
+                    <div class="motion-widget-container" style="height: 120px; display: flex; justify-content: center; align-items: center; position: relative;">
+                        <div class="radar-circle" style="width: 100px; height: 100px; border: 1px solid rgba(0,245,255,0.2); border-radius: 50%; position: relative; overflow: hidden; background: rgba(0,0,0,0.3);">
+                            <div style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(0,245,255,0.15);"></div>
+                            <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(0,245,255,0.15);"></div>
+                            <div class="radar-sweep"></div>
+                            <div class="radar-blip blip-1"></div>
+                            <div class="radar-blip blip-2"></div>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 15px; text-align: center; color: var(--primary); font-family: 'Oxanium', cursive; font-size: 1rem;">Radar de Red</h3>
+                    <p style="text-align: center; font-size: 0.85em; opacity: 0.7;">Escaneando nodos del portafolio...</p>
+                </div>
+            </div>
+
+            <!-- Contenedor Unidad 2 (Oculto al inicio) -->
+            <div class="projects-grid" id="grid-unidad-2" style="display: none;">
+                <div class="glass-card project-card" onclick="abrirTareas('Semana 5')" style="opacity: 1; transform: none; filter: none;">
+                    <div class="project-icon">🚀</div>
+                    <h3>Semana 5</h3>
+                    <p>Despliegue y pruebas iniciales.</p>
+                </div>
+                <div class="glass-card project-card" onclick="abrirTareas('Semana 6')" style="opacity: 1; transform: none; filter: none;">
+                    <div class="project-icon">🛠️</div>
+                    <h3>Semana 6</h3>
+                    <p>Resolución de errores y feedback.</p>
+                </div>
+                <div class="glass-card project-card" onclick="abrirTareas('Semana 7')" style="opacity: 1; transform: none; filter: none;">
+                    <div class="project-icon">✨</div>
+                    <h3>Semana 7</h3>
+                    <p>Mejoras de rendimiento y estética.</p>
+                </div>
+                <div class="glass-card project-card" onclick="abrirTareas('Semana 8')" style="opacity: 1; transform: none; filter: none;">
+                    <div class="project-icon">🎓</div>
+                    <h3>Semana 8</h3>
+                    <p>Entrega final del proyecto completado.</p>
+                </div>
+
+                <!-- Tarjeta Decorativa 3 con Movimiento -->
+                <div class="glass-card project-card decorative-card" style="cursor: default; opacity: 1; transform: none; filter: none;">
+                    <div class="motion-widget-container" style="height: 120px; display: flex; justify-content: center; align-items: center; position: relative;">
+                        <div class="energy-blob"></div>
+                    </div>
+                    <h3 style="margin-top: 15px; text-align: center; color: var(--secondary); font-family: 'Oxanium', cursive; font-size: 1rem;">Núcleo de Datos</h3>
+                    <p style="text-align: center; font-size: 0.85em; opacity: 0.7;">Base de datos local sincronizada.</p>
+                </div>
+
+                <!-- Tarjeta Decorativa 4 con Movimiento -->
+                <div class="glass-card project-card decorative-card" style="cursor: default; opacity: 1; transform: none; filter: none;">
+                    <div class="motion-widget-container" style="height: 120px; display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden; background: rgba(0,0,0,0.4); border-radius: 10px; width: 100%;">
+                        <div class="cyber-lines"></div>
+                    </div>
+                    <h3 style="margin-top: 15px; text-align: center; color: var(--secondary); font-family: 'Oxanium', cursive; font-size: 1rem;">Línea Temporal</h3>
+                    <p style="text-align: center; font-size: 0.85em; opacity: 0.7;">Actualizaciones de sistema fluidas.</p>
+                </div>
+            </div>
+
+            <!-- Estilos de las Tarjetas Decorativas con Movimiento -->
+            <style>
+                .decorative-card {
+                    transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s !important;
+                }
+                .decorative-card:hover {
+                    transform: translateY(-5px) !important;
+                    border-color: var(--primary) !important;
+                    box-shadow: 0 10px 30px rgba(0, 245, 255, 0.15) !important;
+                }
+                .orbit-ring {
+                    position: absolute; width: 90px; height: 90px;
+                    border: 1px dashed var(--primary); border-radius: 50%;
+                    pointer-events: none;
+                }
+                @keyframes rotate3d1 {
+                    0% { transform: rotateX(60deg) rotateY(0deg) rotateZ(0deg); }
+                    100% { transform: rotateX(60deg) rotateY(0deg) rotateZ(360deg); }
+                }
+                @keyframes rotate3d2 {
+                    0% { transform: rotateX(30deg) rotateY(45deg) rotateZ(0deg); }
+                    100% { transform: rotateX(30deg) rotateY(45deg) rotateZ(360deg); }
+                }
+                @keyframes rotate3d3 {
+                    0% { transform: rotateX(45deg) rotateY(-45deg) rotateZ(0deg); }
+                    100% { transform: rotateX(45deg) rotateY(-45deg) rotateZ(360deg); }
+                }
+                @keyframes glowPulse {
+                    0%, 100% { transform: scale(1); box-shadow: 0 0 15px var(--primary); }
+                    50% { transform: scale(1.15); box-shadow: 0 0 30px var(--primary); }
+                }
+                .ring-1 { animation: rotate3d1 6s linear infinite; }
+                .ring-2 { animation: rotate3d2 8s linear infinite; }
+                .ring-3 { animation: rotate3d3 10s linear infinite; }
+                .core-globe {
+                    width: 16px; height: 16px; background: var(--primary); border-radius: 50%;
+                    animation: glowPulse 3s ease-in-out infinite;
+                }
+
+                @keyframes radarSweep {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                }
+                @keyframes blipFade {
+                    0%, 100% { opacity: 0.25; transform: scale(0.85); }
+                    50% { opacity: 1; transform: scale(1.15); }
+                }
+                .radar-sweep {
+                    position: absolute; width: 50%; height: 50%;
+                    background: linear-gradient(45deg, rgba(0,245,255,0.25), transparent);
+                    top: 0; left: 50%; transform-origin: bottom left;
+                    animation: radarSweep 4s linear infinite;
+                    border-left: 1px solid var(--primary);
+                }
+                .radar-blip {
+                    position: absolute; width: 6px; height: 6px;
+                    background: var(--primary); border-radius: 50%;
+                    box-shadow: 0 0 10px var(--primary);
+                }
+                .blip-1 { top: 30px; left: 70px; animation: blipFade 3s infinite 1s; }
+                .blip-2 { top: 65px; left: 25px; animation: blipFade 4s infinite 2.5s; }
+
+                @keyframes morphBlob {
+                    0%, 100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; transform: rotate(0deg); }
+                    33% { border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%; }
+                    66% { border-radius: 40% 60% 30% 70% / 40% 60% 40% 60%; transform: rotate(180deg); }
+                }
+                .energy-blob {
+                    width: 75px; height: 75px;
+                    background: linear-gradient(135deg, var(--secondary), var(--pink));
+                    animation: morphBlob 8s ease-in-out infinite;
+                    box-shadow: 0 0 25px rgba(191,0,255,0.4);
+                    opacity: 0.85;
+                }
+
+                @keyframes cyberFlow {
+                    0% { background-position: 0 0; }
+                    100% { background-position: 0 100%; }
+                }
+                .cyber-lines {
+                    position: absolute; inset: 0;
+                    background: linear-gradient(to bottom, transparent 50%, rgba(191,0,255,0.1) 50%);
+                    background-size: 100% 8px;
+                    animation: cyberFlow 4s linear infinite;
+                }
+                .cyber-lines::before {
+                    content: ''; position: absolute; left: 20%; width: 2px; top: 0; bottom: 0;
+                    background: linear-gradient(to bottom, transparent, var(--secondary), transparent);
+                    animation: cyberFlow 2s linear infinite;
+                }
+                .cyber-lines::after {
+                    content: ''; position: absolute; left: 70%; width: 2px; top: 0; bottom: 0;
+                    background: linear-gradient(to bottom, transparent, var(--pink), transparent);
+                    animation: cyberFlow 3s linear infinite reverse;
+                }
+            </style>
+
+            <!-- Función JavaScript para filtrar Unidades -->
+            <script>
+                window.filtrarUnidad = function(numero) {
+                    const grid1 = document.getElementById('grid-unidad-1');
+                    const grid2 = document.getElementById('grid-unidad-2');
+                    const tab1 = document.getElementById('tab-uni-1');
+                    const tab2 = document.getElementById('tab-uni-2');
+                    
+                    if (numero === 1) {
+                        grid2.style.display = 'none';
+                        grid1.style.display = 'grid';
+                        
+                        tab1.style.background = 'rgba(0, 245, 255, 0.1)';
+                        tab1.style.color = 'var(--primary)';
+                        tab1.style.borderColor = 'var(--primary)';
+                        tab1.style.boxShadow = '0 0 15px rgba(0, 245, 255, 0.2)';
+                        
+                        tab2.style.background = 'rgba(255, 255, 255, 0.03)';
+                        tab2.style.color = 'rgba(255,255,255,0.6)';
+                        tab2.style.borderColor = 'rgba(255,255,255,0.1)';
+                        tab2.style.boxShadow = 'none';
+                    } else {
+                        grid1.style.display = 'none';
+                        grid2.style.display = 'grid';
+                        
+                        tab2.style.background = 'rgba(191, 0, 255, 0.1)';
+                        tab2.style.color = 'var(--secondary)';
+                        tab2.style.borderColor = 'var(--secondary)';
+                        tab2.style.boxShadow = '0 0 15px rgba(191, 0, 255, 0.2)';
+                        
+                        tab1.style.background = 'rgba(255, 255, 255, 0.03)';
+                        tab1.style.color = 'rgba(255,255,255,0.6)';
+                        tab1.style.borderColor = 'rgba(255,255,255,0.1)';
+                        tab1.style.boxShadow = 'none';
+                    }
+                }
+            </script>
+        </section>
+    </main>
+
+    <!-- Modal de Tareas -->
+    <div id="tasksModal" class="modal-overlay">
+        <div class="glass-card modal-content" style="max-width: 500px;">
+            <span class="close-btn" id="closeTasksModal">&times;</span>
+            <h2 id="tasksModalTitle">Tareas de la Semana</h2>
+            <div id="tasksModalBody">
+                <ul
+                    style="text-align: left; margin-top: 20px; line-height: 2; padding-left: 20px; list-style-type: none;">
+                    <li>📝 <strong>Tarea 1:</strong> Revisar material de lectura.</li>
+                    <li>📝 <strong>Tarea 2:</strong> Subir avance al repositorio.</li>
+                    <li>📝 <strong>Tarea 3:</strong> Participar en la evaluación.</li>
+                </ul>
+            </div>
+            <button class="btn-primary w-100" style="margin-top: 25px;"
+                onclick="document.getElementById('tasksModal').classList.remove('active')">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Botón Flotante de Sugerencias -->
+    <button id="sugerenciaFab"
+        style="position:fixed; bottom:20px; right:20px; border-radius:50%; width:60px; height:60px; font-size:24px; z-index:1000; box-shadow:0 0 15px var(--primary);"
+        class="btn-primary" title="Dejar Sugerencia">💬</button>
+
+    <!-- Modal Sugerencias -->
+    <div id="sugModal" class="modal-overlay">
+        <div class="glass-card modal-content" style="max-width: 400px;">
+            <span class="close-btn" id="closeSugModal">&times;</span>
+            <h2 style="color:var(--primary);">Dejar una Sugerencia</h2>
+            <p>Escríbeme tus recomendaciones.</p>
+            <form id="sugForm" style="margin-top: 15px;">
+                <div class="input-group">
+                    <input type="text" id="sugNombre" placeholder="Tu nombre o Alias" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="sugMensaje" placeholder="Escribe tu sugerencia detallada aquí..."
+                        style="width:100%; border-radius:4px; background:rgba(0,0,0,0.4); color:white; padding:12px; border:1px solid var(--glass-border); min-height:100px; resize:none; font-family:inherit;"
+                        required></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-100">Enviar Sugerencia</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Login -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="glass-card modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h2>Acceso Administrador</h2>
+            <p>Ingresa tus credenciales para acceder al panel.</p>
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Ingresa tu ID de usuario" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Contraseña asignada" required>
+                </div>
+                <p id="errorMsg" class="error-msg">Credenciales incorrectas.</p>
+                <button type="submit" class="btn-primary w-100">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Background Animated Blobs -->
+    <div class="blob shape1"></div>
+    <div class="blob shape2"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
